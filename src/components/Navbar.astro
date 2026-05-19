@@ -1,0 +1,28 @@
+---
+interface Props {
+  navLinks: Array<{ label: string; href: string }>;
+}
+
+const { navLinks } = Astro.props;
+---
+
+<nav class="navbar" aria-label="Main navigation">
+  <div class="container">
+    <a href="/" class="navbar-brand">Ponsar Kumzhi</a>
+    <button class="navbar-toggle" aria-label="Toggle menu" aria-expanded="false">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+    <ul class="navbar-menu">
+      {navLinks.map((link) => (
+        <li>
+          <a href={link.href} class="bracket-link bracket-link--double">{link.label}</a>
+        </li>
+      ))}
+      <li>
+        <button id="darkModeToggle" class="bracket-link" aria-label="Toggle dark mode">[DARK]</button>
+      </li>
+    </ul>
+  </div>
+</nav>

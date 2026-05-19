@@ -1,0 +1,19 @@
+{
+  "bio": "Graphic designer specializing in visual identity, brand strategy, and creative direction. Based in New York, established 2018.",
+  "photoUrl": "/images/profile-placeholder.jpg",
+  "location": "New York, NY",
+  "established": "2018",
+  "projectCount": 47,
+  "contactEmail": "hello@ponsarkumzhi.com",
+  "instagram": "@ponsarkumzhi",
+  "resumePdf": "/files/resume.pdf",
+  "portfolioPdf": "/files/portfolio.pdf",
+  "software": ["Adobe Photoshop", "Adobe Illustrator", "Adobe InDesign", "Figma", "After Effects"],
+  "skills": ["Brand Identity", "Print Design", "Digital Design", "Art Direction", "Typography", "Packaging"],
+  "navLinks": [
+    { "label": "HOME", "href": "#home" },
+    { "label": "MY WORK", "href": "#work" },
+    { "label": "ABOUT", "href": "#about" },
+    { "label": "CONTACT", "href": "#contact" }
+  ]
+}

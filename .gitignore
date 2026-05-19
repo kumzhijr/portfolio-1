@@ -1,0 +1,46 @@
+```
+# Dependencies
+node_modules/
+
+# Build outputs
+dist/
+build/
+.nuxt/
+.next/
+public/dist/
+
+# Environment variables
+.env
+.env.local
+.env.*
+
+# Editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*.tmp
+
+# Logs
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Coverage
+coverage/
+htmlcov/
+.coverage
+
+# Cache directories
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+.nyc_output/
+.vercel/
+.netlify/
+
+# Astro specific
+.output/
+```

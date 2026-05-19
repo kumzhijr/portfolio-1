@@ -1,0 +1,30 @@
+---
+interface Props {
+  location: string;
+  established: string;
+  projectCount: number;
+}
+
+const { location, established, projectCount } = Astro.props;
+---
+
+<section id="home" class="hero">
+  <div class="container">
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <span class="hero-stat-label">Location</span>
+        <span class="hero-stat-value">{location}</span>
+      </div>
+      <div class="hero-stat">
+        <span class="hero-stat-label">Established</span>
+        <span class="hero-stat-value">{established}</span>
+      </div>
+      <div class="hero-stat">
+        <span class="hero-stat-label">Projects</span>
+        <span class="hero-stat-value">{projectCount}+</span>
+      </div>
+    </div>
+    <h1 class="hero-title">Graphic Designer specializing in visual identity, brand strategy, and creative direction.</h1>
+    <p class="hero-subtitle">Creating compelling visual narratives that help brands connect with their audiences through thoughtful design.</p>
+  </div>
+</section>

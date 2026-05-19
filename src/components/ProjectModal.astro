@@ -1,0 +1,58 @@
+---
+interface Project {
+  id: string;
+  title: string;
+  category: string;
+  client: string;
+  industry: string;
+  country: string;
+  coverImage: string;
+  caseImages: string[];
+  brief: string;
+  solution: string;
+  result: string;
+}
+
+interface Props {
+  project: Project;
+}
+
+const { project } = Astro.props;
+---
+
+<div class="modal" id="projectModal" aria-hidden="true" role="dialog" aria-modal="true">
+  <div class="modal-content">
+    <button class="modal-close" aria-label="Close modal">&times;</button>
+    
+    <div class="case-study-header">
+      <h2>{project.title}</h2>
+      <div class="case-study-meta">
+        <span><strong>Client:</strong> {project.client}</span>
+        <span><strong>Industry:</strong> {project.industry}</span>
+        <span><strong>Location:</strong> {project.country}</span>
+        <span><strong>Category:</strong> [{project.category}]</span>
+      </div>
+    </div>
+    
+    <div class="case-study-images">
+      {project.caseImages.map(img => (
+        <img src={img} alt={`${project.title} - case study image`} loading="lazy" />
+      ))}
+    </div>
+    
+    <div class="case-study-section">
+      <h3>>> BRIEF</h3>
+      <p>{project.brief}</p>
+    </div>
+    
+    <div class="case-study-section">
+      <h3>>> SOLUTION</h3>
+      <p>{project.solution}</p>
+    </div>
+    
+    <div class="case-study-section">
+      <h3>>> RESULT</h3>
+      <p>{project.result}</p>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,48 @@
+---
+interface Props {
+  bio: string;
+  photoUrl: string;
+  resumePdf: string;
+  portfolioPdf: string;
+  skills: string[];
+  software: string[];
+}
+
+const { bio, photoUrl, resumePdf, portfolioPdf, skills, software } = Astro.props;
+---
+
+<section id="about" class="about-section">
+  <div class="about-content">
+    <div class="about-photo">
+      <img src={photoUrl} alt="Ponsar Kumzhi profile photo" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'" />
+      <div style="display:none; align-items:center; justify-content:center; height:100%;">[PHOTO]</div>
+    </div>
+    <div class="about-text">
+      <h2>>> ABOUT ME</h2>
+      <p class="about-bio">{bio}</p>
+      
+      <div class="about-links">
+        <a href={resumePdf} class="btn" download>[DOWNLOAD RESUME]</a>
+        <a href={portfolioPdf} class="btn" download>[DOWNLOAD PORTFOLIO]</a>
+      </div>
+      
+      <div class="about-skills">
+        <h4>Skills</h4>
+        <div class="skill-list">
+          {skills.map(skill => (
+            <span class="skill-tag">[{skill}]</span>
+          ))}
+        </div>
+      </div>
+      
+      <div class="about-software">
+        <h4>Software</h4>
+        <div class="software-list">
+          {software.map(sw => (
+            <span class="software-tag">[{sw}]</span>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

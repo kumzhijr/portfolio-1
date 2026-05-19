@@ -1,0 +1,67 @@
+---
+interface Project {
+  id: string;
+  title: string;
+  category: string;
+  client: string;
+  industry: string;
+  country: string;
+  coverImage: string;
+  featured: boolean;
+  published: boolean;
+  sortOrder: number;
+}
+
+interface Props {
+  projects: Project[];
+}
+
+const { projects } = Astro.props;
+
+// Get unique categories for filter tabs
+const categories = ['ALL', ...new Set(projects.map(p => p.category))];
+---
+
+<div id="work" class="work-section">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title">>> SELECTED WORKS</h2>
+      <ul class="filter-tabs" role="tablist" aria-label="Project categories">
+        {categories.map((category, index) => (
+          <li>
+            <button 
+              class="filter-tab" 
+              role="tab"
+              data-category={category.toLowerCase()}
+              aria-selected={index === 0 ? 'true' : 'false'}
+            >
+              [{category}]
+            </button>
+          </li>
+        ))}
+      </ul>
+    </div>
+    
+    <div class="project-grid">
+      {projects.filter(p => p.published).sort((a, b) => a.sortOrder - b.sortOrder).map((project) => (
+        <article 
+          class="project-card" 
+          data-category={project.category.toLowerCase()}
+          data-project-id={project.id}
+          tabindex="0"
+          role="button"
+          aria-label={`View ${project.title} case study`}
+        >
+          <div class="project-card-image">
+            <img src={project.coverImage} alt={project.title} loading="lazy" />
+          </div>
+          <div class="project-card-content">
+            <span class="project-card-category">[{project.category}]</span>
+            <h3 class="project-card-title">{project.title}</h3>
+            <p class="project-card-meta">{project.client} • {project.country}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</div>

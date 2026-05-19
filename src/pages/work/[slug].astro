@@ -1,0 +1,65 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import projectsData from '../../../data/projects.json';
+
+export function getStaticPaths() {
+  return projectsData
+    .filter(p => p.published)
+    .map(project => ({
+      params: { slug: project.id },
+      props: { project }
+    }));
+}
+
+interface Props {
+  project: typeof projectsData[0];
+}
+
+const { project } = Astro.props;
+---
+
+<BaseLayout title={`${project.title} | Ponsar Kumzhi`}>
+  <main style="padding: calc(60px + 2rem) 1.5rem 3rem; max-width: 900px; margin: 0 auto;">
+    <a href="/" class="bracket-link" style="margin-bottom: 2rem; display: inline-block;">[[BACK TO HOME]]</a>
+    
+    <article>
+      <header style="margin-bottom: 2rem;">
+        <h1 style="font-size: 2.5rem; margin-bottom: 1rem;">{project.title}</h1>
+        <div style="display: flex; gap: 1.5rem; flex-wrap: wrap; color: var(--text-muted); font-size: 0.875rem;">
+          <span><strong>Client:</strong> {project.client}</span>
+          <span><strong>Industry:</strong> {project.industry}</span>
+          <span><strong>Location:</strong> {project.country}</span>
+          <span><strong>Category:</strong> [{project.category}]</span>
+          <span><strong>Status:</strong> {project.status}</span>
+        </div>
+      </header>
+      
+      <div style="margin-bottom: 2rem;">
+        <img src={project.coverImage} alt={project.title} style="width: 100%; height: auto; border: 1px solid var(--border);" />
+      </div>
+      
+      {project.caseImages.length > 0 && (
+        <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin-bottom: 2rem;">
+          {project.caseImages.map(img => (
+            <img src={img} alt={`${project.title} case study`} style="width: 100%; height: auto; border: 1px solid var(--border);" />
+          ))}
+        </div>
+      )}
+      
+      <section style="margin-bottom: 2rem;">
+        <h2 style="font-size: 1.5rem; margin-bottom: 1rem;">>>> BRIEF</h2>
+        <p style="line-height: 1.8;">{project.brief}</p>
+      </section>
+      
+      <section style="margin-bottom: 2rem;">
+        <h2 style="font-size: 1.5rem; margin-bottom: 1rem;">>>> SOLUTION</h2>
+        <p style="line-height: 1.8;">{project.solution}</p>
+      </section>
+      
+      <section style="margin-bottom: 2rem;">
+        <h2 style="font-size: 1.5rem; margin-bottom: 1rem;">>>> RESULT</h2>
+        <p style="line-height: 1.8;">{project.result}</p>
+      </section>
+    </article>
+  </main>
+</BaseLayout>
